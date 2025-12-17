@@ -1,0 +1,184 @@
+#wrapper{
+    border: 3px solid black;
+    max-width: 800px;
+    width: 100%;
+    height: 600px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Helvetica';
+}
+
+.score{
+    font-size: 75px;
+    color: blue;
+    position:absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    text-align: center;
+}
+
+.yourscore{
+    font-size: 20px;
+    font-weight: 900;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.countdown{
+    position: absolute;
+    top: 90%;
+    width: 100%;
+    font-size: 20px;
+    text-align: center;
+    color: red;
+}
+
+button{
+    background: green;
+    color: white;
+    padding: 20px 50px;
+    z-index: 200;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.game{
+    width: 75%;
+    height: 75%;
+    margin: 70px auto;
+    z-index: 200;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.hole{
+    flex: 1 0 33.33%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hole:after{
+    content: "";
+    display: block;
+    background-image: url('area.png');
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 200 / 70;
+    min-height: 25px;
+    z-index: 2;
+    bottom: -20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.cat{
+    background-image: url('cannyCat.png');
+    position: relative;
+    top: 100%;
+    width: 100%;
+    height: 100%;
+    transition: 0.4s;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: inherit;
+}
+
+.hole.up .cat{
+    top: 0;
+}
+
+.hidden{
+    position:absolute;
+    display: none !important;
+}
+
+.layer{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background-image: url('screen.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+#menu-layer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    row-gap: 10px;
+}
+
+#game-over-layer{
+    display: flex;
+    flex-direction: column;
+    background-image: url('gameOver.jpg');
+}
+
+#game-over-layer > *{
+    color: black;
+    text-shadow:
+    -1px -1px 0 white,
+    1px -1px 0 white,
+    -1px 1px 0 white,
+    1px 1px 0 white;  
+}
+
+#game-over-layer .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50%;
+
+    row-gap: 10px;
+    height: 100%;
+}
+
+#scoreboard{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    height: 100%;
+    overflow-y: auto;
+
+    overflow-x:auto;
+    width: 50%;
+    box-sizing: border-box;
+    border: 4px solid black;
+}
+
+.column{
+    float: left;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 4px solid black;
+}
+
+#name-field{
+    text-align: center;
+}

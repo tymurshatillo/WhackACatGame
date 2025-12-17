@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-A-Cat</title>
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+    <div id="wrapper">
+        <div id = "game-layer" class = "hidden layer">
+            <div class="score">0</div>
+            <div class="countdown"></div>
+
+            <div class="game">
+                <div class="hole">
+                    <div class="cat "></div>
+                </div>
+                <div class="hole">
+                    <div class="cat"></div>
+                </div>
+                <div class="hole">
+                    <div class="cat"></div>
+                </div>
+                <div class="hole">
+                    <div class="cat"></div>
+                </div>
+                <div class="hole">
+                    <div class="cat"></div>
+                </div>
+                <div class="hole">
+                    <div class="cat"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id = "menu-layer" class = "layer">
+            <div>Whack-A-Cat</div>
+            <div id = "question">Enter your name:</div>
+            <input type ="text" id = "name-field" maxlength="11">
+            <button id = "play-button">Start the game</button>
+        </div>
+
+        <div id = "game-over-layer" class = "layer hidden">
+            <div class = "container">
+                <h1>Time's up!</h1>
+                <div class="yourscore">Your score: 0</div>
+                <div>
+                    <button id = "to-menu">Menu</button>
+                    <button id = "replay">Try Again</button>
+                </div>
+                <div id = "scoreboard">
+                    <div class = "column" id = "nameColumn"></div>
+                    <div class = "column" id = "scoreColumn"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src = "script.js"></script>
+</body>
+</html>
