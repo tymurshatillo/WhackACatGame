@@ -1,184 +1,184 @@
-#wrapper{
-    border: 3px solid black;
-    max-width: 800px;
-    width: 100%;
-    height: 600px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
 }
 
-body{
-    font-family: 'Helvetica';
-}
-
-.score{
-    font-size: 75px;
-    color: blue;
-    position:absolute;
-    top: 20%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    text-align: center;
-}
-
-.yourscore{
-    font-size: 20px;
-    font-weight: 900;
-    padding: 8px 12px;
-    border-radius: 5px;
-}
-
-.countdown{
-    position: absolute;
-    top: 90%;
-    width: 100%;
-    font-size: 20px;
-    text-align: center;
-    color: red;
-}
-
-button{
-    background: green;
-    color: white;
-    padding: 20px 50px;
-    z-index: 200;
-    cursor: pointer;
-    border: none;
-    outline: none;
-}
-
-.game{
-    width: 75%;
-    height: 75%;
-    margin: 70px auto;
-    z-index: 200;
+body {
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    /* Sky + grass background */
+    background: linear-gradient(
+        to bottom,
+        #5da9ff 0%,
+        #87cefa 45%,
+        #6bbf59 46%,
+        #4fa34a 100%
+    );
 }
 
+/* MAIN WRAPPER */
+#wrapper {
+    width: 900px;
+    height: 600px;
+    position: relative;
+}
 
-.hole{
-    flex: 1 0 33.33%;
+/* LAYERS */
+.layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* MENU */
+#menu-layer h1 {
+    font-size: 3rem;
+    color: #2d2d2d;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #ffffffaa;
+}
+
+#question {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+#name-field {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 2px solid #aaa;
+    margin-bottom: 15px;
+    width: 220px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #ffcc00;
+    box-shadow: 0 4px #d4a800;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px #d4a800;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px #d4a800;
+}
+
+/* GAME HUD */
+.score {
+    position: absolute;
+    top: 15px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.countdown {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* GAME GRID */
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: 100px;
+}
+
+/* HOLES */
+.hole {
+    width: 180px;
+    height: 140px;
     position: relative;
     overflow: hidden;
 }
 
 .hole:after{
-    content: "";
-    display: block;
-    background-image: url('area.png');
-    position: absolute;
-    width: 100%;
-    aspect-ratio: 200 / 70;
-    min-height: 25px;
-    z-index: 2;
-    bottom: -20px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-}
-
-.cat{
-    background-image: url('cannyCat.png');
-    position: relative;
-    top: 100%;
-    width: 100%;
-    height: 100%;
-    transition: 0.4s;
-    background-repeat: no-repeat;
-    background-position: bottom;
-    background-size: inherit;
-}
-
-.hole.up .cat{
-    top: 0;
-}
-
-.hidden{
-    position:absolute;
-    display: none !important;
-}
-
-.layer{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    background-image: url('screen.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    overflow: hidden;
-}
-
-#menu-layer{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    row-gap: 10px;
-}
-
-#game-over-layer{
-    display: flex;
-    flex-direction: column;
-    background-image: url('gameOver.jpg');
-}
-
-#game-over-layer > *{
-    color: black;
-    text-shadow:
-    -1px -1px 0 white,
-    1px -1px 0 white,
-    -1px 1px 0 white,
-    1px 1px 0 white;  
-}
-
-#game-over-layer .container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: #8b5a2b;
+    border-radius: 40px;
+    box-shadow: inset 0 10px #6e451f;
     height: 50%;
-
-    row-gap: 10px;
-    height: 100%;
+    width: 100%;
+    z-index: -1;
+    background-size: contain;
+    position: absolute;
+    content: "";
+    bottom: 0;
 }
 
-#scoreboard{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-
-    height: 100%;
-    overflow-y: auto;
-
-    overflow-x:auto;
-    width: 50%;
-    box-sizing: border-box;
-    border: 4px solid black;
+/* CAT */
+.cat {
+    width: 100px;
+    height: 120px;
+    background-image: url("./cannyCat.png");
+    background-size: cover;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -120px;
+    transition: bottom 0.4s ease;
+    cursor: pointer;
 }
 
-.column{
-    float: left;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1;
-    box-sizing: border-box;
-    overflow: hidden;
-    border: 4px solid black;
+/* CAT POPPING */
+.hole.up .cat {
+    bottom: 10px;
 }
 
-#name-field{
+/* GAME OVER */
+#game-over-layer .container {
+    background: #ffffffdd;
+    padding: 30px 40px;
+    border-radius: 20px;
     text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#game-over-layer h1 {
+    margin-bottom: 15px;
+}
+
+.yourscore {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+/* SCOREBOARD */
+#scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.column {
+    background: #f3f3f3;
+    padding: 10px;
+    border-radius: 10px;
+    min-height: 150px;
 }
