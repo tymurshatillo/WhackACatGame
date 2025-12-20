@@ -145,7 +145,6 @@ button:active {
     cursor: pointer;
 }
 
-/* CAT POPPING */
 .hole.up .cat {
     bottom: 10px;
 }

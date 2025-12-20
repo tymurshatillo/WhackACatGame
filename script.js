@@ -96,7 +96,7 @@ function popOut(){
 
 function startGame(){
     countdown = timeLimit / 1000;
-    scoreCount.textContent = 0;
+    scoreCount.textContent = "Score:" + 0;
     scoreCount.style.display = 'block';
     countdownBoard.textContent = countdown;
     timeUp = false;
@@ -148,7 +148,6 @@ replayBtn.addEventListener("click", () =>{
     startGame();
 });
 menuBtn.addEventListener("click", () => {
-    nameField.value = "";
     changeLayer("menu-layer");
 });
 

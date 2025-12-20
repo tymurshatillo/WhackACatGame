@@ -8,56 +8,78 @@
     <link rel = "stylesheet" href = "style.css">
 </head>
 <body>
-    <div id="wrapper">
-        <div id = "game-layer" class = "hidden layer">
-            <div class="score">0</div>
-            <div class="countdown"></div>
+    <main id="wrapper">
 
-            <div class="game">
-                <div class="hole">
-                    <div class="cat "></div>
-                </div>
-                <div class="hole">
-                    <div class="cat"></div>
-                </div>
-                <div class="hole">
-                    <div class="cat"></div>
-                </div>
-                <div class="hole">
-                    <div class="cat"></div>
-                </div>
-                <div class="hole">
-                    <div class="cat"></div>
-                </div>
-                <div class="hole">
-                    <div class="cat"></div>
-                </div>
-            </div>
-        </div>
+        <section id="game-layer" class="layer hidden" aria-label="Game screen">
+            <header class="hud">
+                <div class="score" aria-live="polite">0</div>
+                <div class="countdown" aria-live="polite"></div>
+            </header>
 
-        <div id = "menu-layer" class = "layer">
-            <div>Whack-A-Cat</div>
-            <div id = "question">Enter your name:</div>
-            <input type ="text" id = "name-field" maxlength="11">
-            <button id = "play-button">Start the game</button>
-        </div>
+            <section class="game" aria-label="Game board">
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+                <article class="hole">
+                    <div class="cat" role="button" aria-label="Cat"></div>
+                </article>
+            </section>
+        </section>
 
-        <div id = "game-over-layer" class = "layer hidden">
-            <div class = "container">
-                <h1>Time's up!</h1>
-                <div class="yourscore">Your score: 0</div>
-                <div>
-                    <button id = "to-menu">Menu</button>
-                    <button id = "replay">Try Again</button>
-                </div>
-                <div id = "scoreboard">
-                    <div class = "column" id = "nameColumn"></div>
-                    <div class = "column" id = "scoreColumn"></div>
-                </div>
-            </div>
+        <section
+            id="menu-layer"
+            class="layer"
+            aria-label="Main menu"
+        >
+            <header>
+                <h1>Whack-A-Cat</h1>
+            </header>
 
-        </div>
-    </div>
+            <form class="menu-form" autocomplete="off">
+                <label id="question" for="name-field">
+                    Enter your name:
+                </label>
+
+                <input
+                    type="text" id="name-field" maxlength="11">
+
+                <button id="play-button" type="button">Start the game</button>
+            </form>
+        </section>
+
+        <section id="game-over-layer" class="layer hidden" aria-label="Game over screen">
+            <article class="container">
+                <header>
+                    <h1>Time's up!</h1>
+                </header>
+
+                <p class="yourscore">Your score: 0</p>
+
+                <nav class="game-over-actions">
+                    <button id="to-menu" type="button">Menu</button>
+                    <button id="replay" type="button">Try Again</button>
+                </nav>
+
+                <section id="scoreboard" aria-label="Scoreboard">
+                    <div class="column" id="nameColumn"></div>
+                    <div class="column" id="scoreColumn"></div>
+                </section>
+            </article>
+        </section>
+
+    </main>
 
     <script src = "script.js"></script>
 </body>
