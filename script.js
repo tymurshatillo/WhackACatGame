@@ -87,7 +87,6 @@ function popOut(){
     const time = Math.random() * 1300 + 400;
     const hole = pickRandomHole(holes);
     hole.classList.add('up');
-    hole.style.backgroundSize = randRange(catSizeMin, catSizeMax)+"%";
     setTimeout(function(){
         hole.classList.remove('up');
         if(!timeUp) popOut();
